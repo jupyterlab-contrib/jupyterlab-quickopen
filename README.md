@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/77567c89-ad52-4be8-b0e4-612700353242
 
 ## Compatibility
 
-- Python >=3.10
+- Python >=3.11
 - [JupyterLab](https://github.com/jupyterlab/jupyterlab) >=3.2
 - [Jupyter Server](https://github.com/jupyter/jupyter_server) >=2.4
 - Configurations where notebook documents and other files reside on a filesystem local to the
@@ -156,49 +156,11 @@ This is JupyterLite build configuration, not runtime `jupyter_server_config.py` 
 file browser still hides dotfiles by default; use the _Show Hidden Files_ setting only if you want
 users to see `.gitignore` in the file browser.
 
-### Development install
+## Contributing
 
-Note: You will need NodeJS to build the extension package.
+If you would like to contribute to this extension, please refer to the [Contributing Guide](CONTRIBUTING.md).
 
-The `jlpm` command is JupyterLab's pinned version of
-[yarn](https://yarnpkg.com/) that is installed with JupyterLab. You may use
-`yarn` or `npm` in lieu of `jlpm` below.
-
-```bash
-# Clone the repo to your local environment
-# Change directory to the jupyterlab_quickopen directory
-# Install package in development mode
-pip install -e ".[dev]"
-# Link your development version of the extension with JupyterLab
-jupyter-builder develop . --overwrite
-# Server extension must be manually installed in develop mode
-jupyter server extension enable jupyterlab_quickopen
-# Rebuild extension Typescript source after making changes
-jlpm build
-```
-
-You can watch the source directory and run JupyterLab at the same time in different terminals to watch for changes in the extension's source and automatically rebuild the extension.
-
-```bash
-# Watch the source directory in one terminal, automatically rebuilding when needed
-jlpm watch
-# Run JupyterLab in another terminal
-jupyter lab
-```
-
-With the watch command running, every saved change will immediately be built locally and available in your running JupyterLab. Refresh JupyterLab to load the change in your browser (you may need to wait several seconds for the extension to be rebuilt).
-
-By default, the `jlpm build` command generates the source maps for this extension to make it easier to debug using the browser dev tools. To also generate source maps for the JupyterLab core extensions, you can run the following command:
-
-```bash
-jupyter lab build --minimize=False
-```
-
-### Releasing
-
-See [RELEASE](RELEASE.md)
-
-### Acknowledgements
+## Acknowledgements
 
 This extension was originally created by [Peter Parente](https://github.com/parente) and was
 later moved to the `jupyterlab-contrib` GitHub organization.

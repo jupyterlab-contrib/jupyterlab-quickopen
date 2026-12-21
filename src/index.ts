@@ -93,7 +93,7 @@ const providerPlugin: JupyterFrontEndPlugin<IQuickOpenProvider> = {
   optional: [ISettingRegistry],
   activate: (
     app: JupyterFrontEnd,
-    settingRegistry: ISettingRegistry
+    settingRegistry: ISettingRegistry | null
   ): IQuickOpenProvider => {
     let currentProvider: IQuickOpenProvider = new ServerQuickOpenProvider();
 
