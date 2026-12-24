@@ -1,6 +1,7 @@
 import { PathExt } from '@jupyterlab/coreutils';
 import { Contents } from '@jupyterlab/services';
 import ignore, { Ignore } from 'ignore';
+import { Minimatch } from 'minimatch';
 import {
   IQuickOpenOptions,
   IQuickOpenProvider,
@@ -41,9 +42,28 @@ export class FrontendQuickOpenProvider implements IQuickOpenProvider {
 
     try {
       const maxDepth = depth ?? Infinity;
+      const excludeMatchers: Minimatch[] = [];
+      for (const pattern of excludes) {
+        try {
+          excludeMatchers.push(
+            new Minimatch(pattern, {
+              // Match bare globs against entry names, and allow explicit paths.
+              matchBase: true,
+              dot: true,
+              nocomment: true,
+              nonegate: true,
+              nobrace: true,
+              noext: true,
+              platform: 'linux'
+            })
+          );
+        } catch (error) {
+          console.warn('Ignoring invalid Quick Open exclude pattern:', error);
+        }
+      }
       await this._walkDirectory(
         path,
-        excludes,
+        excludeMatchers,
         contents,
         maxDepth,
         0,
@@ -61,7 +81,7 @@ export class FrontendQuickOpenProvider implements IQuickOpenProvider {
   /**
    * Recursively walk a directory and collect file listings.
    * @param dirPath The directory path to walk
-   * @param excludes Array of patterns to exclude
+   * @param excludeMatchers Compiled exclusion globs
    * @param contents Object to accumulate results in
    * @param maxDepth Maximum recursion depth
    * @param currentDepth Current recursion depth
@@ -70,7 +90,7 @@ export class FrontendQuickOpenProvider implements IQuickOpenProvider {
    */
   private async _walkDirectory(
     dirPath: string,
-    excludes: string[],
+    excludeMatchers: Minimatch[],
     contents: { [key: string]: string[] },
     maxDepth: number = Infinity,
     currentDepth: number = 0,
@@ -111,14 +131,15 @@ export class FrontendQuickOpenProvider implements IQuickOpenProvider {
           continue;
         }
 
-        if (this._shouldExclude(item.name, itemPath, excludes)) {
+        const excludePath = isDir ? itemPath + '/' : itemPath;
+        if (excludeMatchers.some(matcher => matcher.match(excludePath))) {
           continue;
         }
 
         if (isDir) {
           await this._walkDirectory(
             itemPath,
-            excludes,
+            excludeMatchers,
             contents,
             maxDepth,
             currentDepth + 1,
@@ -206,31 +227,6 @@ export class FrontendQuickOpenProvider implements IQuickOpenProvider {
       }
     }
     return ignored;
-  }
-
-  /**
-   * Check if a file should be excluded from results.
-   * @param filename The filename to check
-   * @param fullPath The full path to check
-   * @param excludes Array of exclusion patterns
-   * @returns True if the file should be excluded
-   */
-  private _shouldExclude(
-    filename: string,
-    fullPath: string,
-    excludes: string[]
-  ): boolean {
-    for (const exclude of excludes) {
-      // TODO: support globs instead of simple string matching
-      if (
-        filename.includes(exclude) ||
-        fullPath.includes(exclude) ||
-        (filename.startsWith('.') && exclude === '.*')
-      ) {
-        return true;
-      }
-    }
-    return false;
   }
 
   private _contentsManager: Contents.IManager;
