@@ -70,6 +70,11 @@ of your choosing:
 You can control which files to exclude from the quick open list using JupyterLab settings. In
 Jupyter Server-backed deployments, Jupyter Server settings can also affect which files are listed.
 
+Exclude patterns are globs. For example, `test` skips entries named exactly `test`, including
+everything inside a folder with that name. Use `test*.py` to skip Python files whose names
+start with `test`, or `*test*` to skip names containing `test` as subString. Frontend indexing also accepts
+globs with paths relative to the workspace root, such as `examples/*.ipynb`.
+
 For server-backed deployments, use the `ContentsManager.allow_hidden` and/or
 `ContentsManager.hide_globs` settings. See the
 [documentation about Jupyter Server options](https://jupyter-server.readthedocs.io/en/latest/operators/configuring-extensions.html)
