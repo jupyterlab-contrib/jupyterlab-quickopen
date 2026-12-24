@@ -2837,6 +2837,7 @@ __metadata:
     eslint-plugin-prettier: ^5.0.0
     globals: ^15.0.0
     ignore: ^5.3.0
+    minimatch: ^9.0.9
     mkdirp: ^1.0.3
     npm-run-all2: ^7.0.1
     prettier: ^3.0.0
@@ -3122,7 +3123,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^9.0.0, minimatch@npm:^9.0.4":
+"minimatch@npm:^9.0.0, minimatch@npm:^9.0.4, minimatch@npm:^9.0.9":
   version: 9.0.9
   resolution: "minimatch@npm:9.0.9"
   dependencies:
