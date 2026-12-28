@@ -39,7 +39,8 @@ class QuickOpenHandler(APIHandler):
         -------
         bool
         """
-        relpath = os.path.relpath(entry.path)
+        # ContentsManager expects a slash-separated path relative to its root.
+        relpath = os.path.relpath(entry.path, self.root_dir).replace(os.sep, "/")
 
         return (
             any(fnmatch(entry.name, glob) for glob in excludes)
